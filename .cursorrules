@@ -1,0 +1,107 @@
+# Cursor project hints
+
+## Tech
+
+- NestJS (TypeScript)
+- Node.js 24+
+- MongoDB with Mongoose
+- Redis
+
+## Commands
+
+- Install: `npm ci`
+- Lint: `npm run lint` (eslint + tsc)
+- Format check: `npm run format:check`
+- Start dev: `npm run start:dev`
+
+## Never Edit
+
+- `dist/`, `coverage/`, `node_modules/`
+
+## Code Quality Rules
+
+### Code Structure
+
+- Business logic only in services
+- Do not export services unless needed externally
+- Controllers must be thin
+- Max nesting depth: 4
+- Cyclomatic complexity: ≤ 15
+- Max file length: 500 lines
+- Max function length: 120 lines
+- Prefer readability over brevity
+
+### TypeScript
+
+- Explicit return types (expressions/HOFs exempt)
+- Avoid `any`; use `unknown` or proper types
+- No inline interfaces
+- Prefix unused variables with `_` (e.g., `_unused`)
+- Always `await` promises; no floating promises
+- Optional fields must use `?` (never `| null`)
+
+### MongoDB Database
+
+- Disable \_\_v
+- Always enable timestamps
+- Use .lean() for read queries
+- Define indexes explicitly
+- Optimize queries before writing code
+
+### API
+
+- Always create DTOs for:
+  - Request
+  - Response
+  - Path params
+  - Query params
+- DTOs must use class-validator except for the response DTOs
+- Optional DTO fields use `?`
+- Use `PUT` method for update APIs (not PATCH)
+- Always add business logic in the service file
+- Never return raw arrays in responses
+  - Always wrap: { data: [...] }
+
+### Console & Logging
+
+- No `console.log`; use NestJS `Logger` instead
+- `console.warn` and `console.error` are allowed
+
+## File Organization
+
+### Imports
+
+Follow this exact order with blank lines between groups:
+
+1. NestJS imports (`@nestjs/common`, `@nestjs/mongoose`, etc.)
+2. Third-party imports (`mongoose`, `class-validator`, etc.)
+3. Blank line
+4. Current directory imports (`./dto`, `./schemas`, etc.)
+5. Blank line
+6. Parent directory imports (`../auth`, `../common`, etc.)
+
+**Rules:**
+
+- Use barrel exports (index.ts) when available
+  - ✅ `import { ApiEndpoint } from '../common';`
+  - ❌ `import { ApiEndpoint } from '../common/decorators/api-endpoint.decorator';`
+- Alphabetize imports within groups
+- Merge imports from the same module
+
+### Module Structure
+
+- `dto/` → DTOs
+- `interfaces/` → shared interfaces
+- `schemas/` → Mongoose schemas
+- Create `index.ts` barrel file when a folder has 2+ files
+
+### Formatting
+
+- Use single quotes for strings
+- Use trailing commas
+- Max line width: 100 characters
+- Tab width: 2 spaces (no tabs)
+
+## Global Modules
+
+- ConfigModule, HttpModule, and NotificationModule are global — never re-import them; inject their services directly.
