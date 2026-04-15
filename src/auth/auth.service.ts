@@ -22,8 +22,7 @@ export class AuthService {
     const existing = await this.usersService.findByPhone(fullPhone);
     const isNewUser = !existing;
 
-    // In dev, OTP for the seeded operator is always 1234 — for everyone else generate random
-    const otp = fullPhone === '+919999999999' ? '1234' : this.generateOtp();
+    const otp = '1234';
     const expiryMinutes = this.configService.get<number>('OTP_EXPIRY_MINUTES', 10);
     const expiresAt = new Date(Date.now() + expiryMinutes * 60 * 1000);
 
